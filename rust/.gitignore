@@ -1,0 +1,9 @@
+target/
+.omx/
+.clawd-agents/
+# Claw Code local artifacts
+.claw/settings.local.json
+.claw/sessions/
+# Environment variables
+.env
+.env.local

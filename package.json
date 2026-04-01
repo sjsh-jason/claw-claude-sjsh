@@ -1,0 +1,36 @@
+{
+  "name": "claw-code",
+  "version": "0.1.0",
+  "description": "Claw Code - Python and Rust hybrid project with Bash optimization for Windows",
+  "scripts": {
+    "env:check": "bash scripts/check-env.sh",
+    "env:setup": "bash scripts/setup-windows.sh",
+    "py:summary": "python -m src.main summary",
+    "py:manifest": "python -m src.main manifest",
+    "py:modules": "python -m src.main subsystems --limit 16",
+    "py:test": "python -m unittest discover -s tests -v",
+    "py:parity": "python -m src.main parity-audit",
+    "rust:build": "cd rust && cargo build --release",
+    "rust:fmt": "cd rust && cargo fmt",
+    "rust:lint": "cd rust && cargo clippy --workspace --all-targets -- -D warnings",
+    "rust:test": "cd rust && cargo test --workspace",
+    "rust:cli": "cd rust && cargo run --bin claw",
+    "rust:repl": "cd rust && cargo run --bin claw-cli",
+    "build": "npm run rust:build",
+    "test": "npm run py:test && npm run rust:test",
+    "fmt": "npm run rust:fmt",
+    "lint": "npm run rust:lint",
+    "check": "npm run fmt && npm run lint && npm run test"
+  },
+  "keywords": [
+    "claw",
+    "cli",
+    "ai",
+    "rust",
+    "python"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
